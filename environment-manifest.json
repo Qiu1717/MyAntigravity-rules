@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "owner": "少爷 (Qiu1717)",
-  "updatedAt": "2026-11-26T13:17:30+08:00",
+  "updatedAt": "2026-12-05T15:05:30+08:00",
   "defaultWorkspace": "E:\\Antigravtiy-workspace",
   "rulesRepository": "https://github.com/Qiu1717/MyAntigravity-rules.git",
   "globalRules": [
@@ -55,6 +55,16 @@
       "installCommand": "git clone https://github.com/RMvdesi/obsidian-prism.git \"<workspace>\\obsidian-prism\"; node \"<workspace>\\obsidian-prism\\tools\\install-plugin.cjs\" --install",
       "sidecars": ["obsidian-prism/daemon"],
       "type": "native-plugin"
+    },
+    {
+      "name": "unslop",
+      "displayName": "Unslop (UI Craft & Anti-Slop)",
+      "version": "1.0.0",
+      "repository": "https://github.com/heydamir/unslop.git",
+      "installDir": "~/.gemini/config/plugins/unslop",
+      "skills": ["unslop"],
+      "hasRules": false,
+      "hasHooks": false
     }
   ],
   "officialMarketplacePlugins": [

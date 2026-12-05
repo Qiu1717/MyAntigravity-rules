@@ -68,5 +68,31 @@ if (Test-Path "$opDir\.git") {
 node "$opDir\tools\install-plugin.cjs" --install
 Write-Host "  -> obsidian-prism 安装完成！" -ForegroundColor Green
 
+# 5. unslop
+$unslopTmp = "$env:TEMP\unslop-install"
+$unslopDest = "$pluginsRoot\unslop"
+if (Test-Path $unslopTmp) { Remove-Item -Recurse -Force $unslopTmp }
+git clone --depth 1 https://github.com/heydamir/unslop.git $unslopTmp
+if (Test-Path $unslopDest) { Remove-Item -Recurse -Force $unslopDest }
+New-Item -ItemType Directory -Force -Path $unslopDest | Out-Null
+Copy-Item -Recurse -Force "$unslopTmp\skills" "$unslopDest\skills"
+Copy-Item -Force "$unslopTmp\README.md" "$unslopDest\README.md"
+Copy-Item -Force "$unslopTmp\LICENSE" "$unslopDest\LICENSE"
+$unslopPluginJson = @'
+{
+  "name": "unslop",
+  "displayName": "Unslop (UI Craft & Anti-Slop)",
+  "version": "1.0.0",
+  "description": "Turns vibecoded, AI-looking UI into a designed interface with its own character",
+  "author": { "name": "Damir Sokolovsky", "url": "https://github.com/heydamir" },
+  "homepage": "https://github.com/heydamir/unslop",
+  "repository": { "type": "git", "url": "https://github.com/heydamir/unslop.git" },
+  "license": "CC-BY-4.0"
+}
+'@
+Set-Content -Path "$unslopDest\plugin.json" -Value $unslopPluginJson -Encoding UTF8
+Remove-Item -Recurse -Force $unslopTmp -ErrorAction SilentlyContinue
+Write-Host "  -> unslop 安装完成！" -ForegroundColor Green
+
 Write-Host "=== [4/4] 自动化恢复脚本执行完毕！ ===" -ForegroundColor Cyan
 Write-Host "请 Agent 继续输出 6 张官方 Marketplace 插件安装卡片供少爷一键点击安装。" -ForegroundColor Green

@@ -34,6 +34,7 @@ powershell -ExecutionPolicy Bypass -File "$HOME\.gemini\config\plugins\user-rule
    - **`antigravity-context-monitor` (v1.17.6)**：`https://github.com/AGI-is-going-to-arrive/Antigravity-Context-Window-Monitor.git`（包含 `context-monitor` 技能与实时上下文监控 Sidecar 面板）。
    - **`antigravity-context-viewer` (v0.9.3)**：`https://github.com/elviscjn-cjn/antigravity-context-viewer.git`（注入客户端顶栏上下文与 Token 用量看板、模型配额与可选汉化/代理增强）。
    - **`obsidian-prism` (v1.0.8-beta.3)**：`https://github.com/RMvdesi/obsidian-prism.git`（原生光学界面套件：四套深浅主题、512K 上下文试管、推理滑块、像素伙伴、思考转译与 Omni 检视台）。
+   - **`unslop` (v1.0.0)**：`https://github.com/heydamir/unslop.git`（包含 `unslop` 技能，用于消除 AI 味界面与设计质感打磨）。
 
 ### 第二步：在聊天回复中直接渲染 6 张官方插件市场卡片供少爷一键点装
 由于 Antigravity 安全沙箱限制 subprocess 直接调用 `InstallCustomization`，你**必须在给少爷的回复中，将以下 6 张官方插件卡片（每张独立一行）直接原样输出在 Markdown 回复里**，让少爷在聊天界面轻轻点 6 下即可完成官方插件与对应 20 个 Skills 的安装（若检测到某个已安装则跳过）：
@@ -72,6 +73,7 @@ powershell -ExecutionPolicy Bypass -File "$HOME\.gemini\config\plugins\user-rule
 | **社区插件** | `antigravity-context-monitor` | `https://github.com/AGI-is-going-to-arrive/Antigravity-Context-Window-Monitor.git` | Skill: `context-monitor`<br>Sidecar: `context_monitor` |
 | **社区插件** | `antigravity-context-viewer` | `https://github.com/elviscjn-cjn/antigravity-context-viewer.git` | ASAR 注入：顶栏上下文与 Token 用量看板、模型配额、生成速度与系统增强 |
 | **社区插件** | `obsidian-prism` | `https://github.com/RMvdesi/obsidian-prism.git` | Sidecar: `daemon`<br>原生光学界面套件：四套深浅主题、512K 上下文试管、推理滑块、思考转译、Omni 检视台与壁纸通道 |
+| **社区技能** | `unslop` | `https://github.com/heydamir/unslop.git` | Skill: `unslop`（UI 去 AI 味与设计打磨） |
 | **官方市场** | `android-cli-plugin` | `antigravity-plugins-official/plugin/android-cli-plugin` | Skills: `android-cli`, `android-device-hub`, `compose-preview` |
 | **官方市场** | `firebase` | `antigravity-plugins-official/plugin/firebase` | Skills (13个): `firebase-basics`, `firebase-auth-basics`, `firebase-firestore`, `firestore-rules-creation`, `firebase-security-rules-auditor`, `firebase-hosting-basics`, `firebase-app-hosting-basics`, `firebase-data-connect`, `firebase-ai-logic-basics`, `firebase-crashlytics`, `firebase-remote-config-basics`, `extension-to-functions-codebase`, `xcode-project-setup`<br>Subagent: `firestore-rules-author` |
 | **官方市场** | `gdocs` | `antigravity-plugins-official/plugin/gdocs` | Skill: `gdocs` |
