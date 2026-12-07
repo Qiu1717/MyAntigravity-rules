@@ -29,3 +29,14 @@
 - **低开销高效执行**：遵循已安装的 `cua-driver` Skill，优先精准读取（`get_window_state` 带 `query` 或 `since:"latest"`）、基于 `element_token` 执行无障碍操作并通过 `run_steps` / `run_script` 合并已知动作；仅在无障碍树缺失（如自绘 Canvas）时再使用截图像素坐标。
 - **Windows 平台注意**：目标窗口可留在后台被遮挡，但不要最小化；若遇到以管理员权限运行的窗口（UIPI 隔离）导致后台注入受限，需及时告知少爷。
 - **主力机安全护栏**：读取/观察桌面与窗口状态可直接执行；涉及**发送外部消息/邮件、删除文件或数据、资金支付、修改账号凭据或系统安全设置**等高危桌面操作前，必须先征得少爷确认后再执行。
+
+<!-- daily-report:begin (由 daily-report-portable 安装器维护，勿手改) -->
+## 日报技能（daily-report）运行约定 —— Antigravity
+
+- 技能本体：`C:\Users\user\.workbuddy\skills\daily-report`；本宿主入口 `C:\Users\user\.gemini\config\skills\daily-report`，与本体同一份，更新一次三端同步。
+- Python：统一用 Windows Python（`python` 或 `py -3`）。终端是 WSL 时改用 `python.exe`，路径写 `/mnt/c/...`，不要用 WSL 自带的 python。
+- 交互：技能里提到 `AskUserQuestion` / `ask_question` 时，本宿主没有选项卡工具，改为在正文用编号选项提问并暂停等待少爷回复；不要跳过确认直接提交。
+- 定时：技能里提到 `automation_update` 时，本宿主没有该工具，改用 `python "C:\Users\user\.daily-report-ops\schedule.py" add --time 17:00`（Windows 计划任务）。
+- 自检：`python "C:\Users\user\.daily-report-ops\doctor.py"`；技能更新：`python "C:\Users\user\.daily-report-ops\bin\daily-report.py" update`。
+- 日报配置与凭据已在本机（`~/.daily_report_config.json`、`~/.openproject_config.json`），不要在对话里索要或回显凭据。
+<!-- daily-report:end -->
