@@ -23,3 +23,9 @@
   2. 每当少爷新安装、卸载或更新了任何插件（Marketplace 插件或 GitHub 社区插件）或 Skill 时，必须同步更新 `~/.gemini/config/plugins/user-rules/environment-manifest.json`、`README.md` 与 `restore-env.ps1`。
   3. 每次更新完成后，必须立即在 `~/.gemini/config/plugins/user-rules` 目录下执行 `git add . && git commit -m "..." && git push` 推送至 GitHub 云端。
 - **跨设备拉取与一键复刻同步**：当少爷提及“同步规则/同步环境”或在新设备首次工作时，主动在 `~/.gemini/config/plugins/user-rules` 执行 `git pull --rebase`，同步 `GEMINI.md`，并按 `environment-manifest.json` 与 `README.md` 检查补齐缺失的插件与 Skills。
+
+## Windows 桌面操控规范（cua-driver MCP）
+- **网页与桌面严格分工**：网页浏览与 Web 应用操作优先使用反重力内置 `browser` 子智能体；仅当需要操控本地 Windows 原生软件、Electron 客户端或读取桌面窗口状态时，使用 `cua-driver` MCP。
+- **低开销高效执行**：遵循已安装的 `cua-driver` Skill，优先精准读取（`get_window_state` 带 `query` 或 `since:"latest"`）、基于 `element_token` 执行无障碍操作并通过 `run_steps` / `run_script` 合并已知动作；仅在无障碍树缺失（如自绘 Canvas）时再使用截图像素坐标。
+- **Windows 平台注意**：目标窗口可留在后台被遮挡，但不要最小化；若遇到以管理员权限运行的窗口（UIPI 隔离）导致后台注入受限，需及时告知少爷。
+- **主力机安全护栏**：读取/观察桌面与窗口状态可直接执行；涉及**发送外部消息/邮件、删除文件或数据、资金支付、修改账号凭据或系统安全设置**等高危桌面操作前，必须先征得少爷确认后再执行。

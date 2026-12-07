@@ -94,5 +94,31 @@ Set-Content -Path "$unslopDest\plugin.json" -Value $unslopPluginJson -Encoding U
 Remove-Item -Recurse -Force $unslopTmp -ErrorAction SilentlyContinue
 Write-Host "  -> unslop 安装完成！" -ForegroundColor Green
 
+# 6. cua-driver (Windows 本地桌面后台操控 MCP + Skill)
+$cuaExe = Join-Path $env:LOCALAPPDATA "Programs\Cua\cua-driver\bin\cua-driver.exe"
+if (-not (Test-Path $cuaExe)) {
+    irm https://cua.ai/driver/install.ps1 | iex
+}
+if (Test-Path $cuaExe) {
+    & $cuaExe mcp-config --client antigravity | Out-Null
+    $mcpConfigPath = "$HOME\.gemini\config\mcp_config.json"
+    New-Item -ItemType Directory -Force -Path (Split-Path $mcpConfigPath) | Out-Null
+    if (Test-Path $mcpConfigPath) {
+        $mcpObj = Get-Content $mcpConfigPath -Raw | ConvertFrom-Json
+    } else {
+        $mcpObj = [PSCustomObject]@{ mcpServers = [PSCustomObject]@{} }
+    }
+    if (-not $mcpObj.mcpServers) {
+        $mcpObj | Add-Member -NotePropertyName mcpServers -NotePropertyValue ([PSCustomObject]@{}) -Force
+    }
+    $cuaEntry = [PSCustomObject]@{
+        command = ($cuaExe -replace '\\', '/')
+        args    = @("mcp")
+    }
+    $mcpObj.mcpServers | Add-Member -NotePropertyName "cua-driver" -NotePropertyValue $cuaEntry -Force
+    $mcpObj | ConvertTo-Json -Depth 10 | Set-Content -Path $mcpConfigPath -Encoding UTF8
+    Write-Host "  -> cua-driver MCP 与 Skill 安装配置完成！" -ForegroundColor Green
+}
+
 Write-Host "=== [4/4] 自动化恢复脚本执行完毕！ ===" -ForegroundColor Cyan
 Write-Host "请 Agent 继续输出 6 张官方 Marketplace 插件安装卡片供少爷一键点击安装。" -ForegroundColor Green

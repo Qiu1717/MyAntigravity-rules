@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "owner": "少爷 (Qiu1717)",
-  "updatedAt": "2026-12-05T15:05:30+08:00",
+  "updatedAt": "2026-12-07T14:16:00+08:00",
   "defaultWorkspace": "E:\\Antigravtiy-workspace",
   "rulesRepository": "https://github.com/Qiu1717/MyAntigravity-rules.git",
   "globalRules": [
@@ -126,6 +126,21 @@
       "name": "swarm",
       "enabled": true,
       "sidecars": ["swarm/swarm_board"]
+    }
+  ],
+  "localMcpServers": [
+    {
+      "name": "cua-driver",
+      "displayName": "Cua Driver (Windows 本地桌面后台操控 MCP)",
+      "version": "0.73.3",
+      "repository": "https://github.com/trycua/cua/tree/main/libs/cua-driver",
+      "homepage": "https://cua.ai/docs/cua-driver",
+      "installCommand": "irm https://cua.ai/driver/install.ps1 | iex",
+      "binaryPath": "%LOCALAPPDATA%\\Programs\\Cua\\cua-driver\\bin\\cua-driver.exe",
+      "mcpConfigPath": "~/.gemini/config/mcp_config.json",
+      "mcpArgs": ["mcp"],
+      "skills": ["cua-driver"],
+      "skillDir": "~/.gemini/config/skills/cua-driver"
     }
   ],
   "recommendedUserSettings": {
