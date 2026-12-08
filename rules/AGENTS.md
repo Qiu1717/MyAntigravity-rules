@@ -34,6 +34,11 @@
 - **Windows 平台注意**：目标窗口可留在后台被遮挡，但不要最小化；若遇到以管理员权限运行的窗口（UIPI 隔离）导致后台注入受限，需及时告知少爷。
 - **主力机安全护栏**：读取/观察桌面与窗口状态可直接执行；涉及**发送外部消息/邮件、删除文件或数据、资金支付、修改账号凭据或系统安全设置**等高危桌面操作前，必须先征得少爷确认后再执行。
 
+## 公司日常协作与常用联系人
+- **常用联系人称呼**：**骆 沁宇**（OpenProject 用户 ID：`32`）是少爷的**带教**，少爷平时称呼她为 **“驼”**；对话中提到“驼”时自动对应到骆 沁宇。
+- **OP 工时登记**：少爷的日常 OpenProject 工时由我通过 `openproject` MCP（`log_time`）直接登记到对应工作包的“已耗工时”中（默认按少爷历史习惯不额外填 activity/comment，除非少爷另行指定）。
+- **日报与技能维护**：日常写日报优先调用本机 `daily-report` 技能（`C:\Users\user\.gemini\config\skills\daily-report\SKILL.md`），并记住协助少爷做自检（`doctor.py`）与更新技能（`daily-report.py update`）。
+
 <!-- daily-report:begin (由 daily-report-portable 安装器维护，勿手改) -->
 ## 日报技能（daily-report）运行约定 —— Antigravity
 
