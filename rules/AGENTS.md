@@ -38,6 +38,7 @@
 - **常用联系人称呼**：**骆 沁宇**（OpenProject 用户 ID：`32`）是少爷的**带教**，少爷平时称呼她为 **“驼”**；对话中提到“驼”时自动对应到骆 沁宇。
 - **OP 工时登记**：少爷的日常 OpenProject 工时由我通过 `openproject` MCP（`log_time`）直接登记到对应工作包的“已耗工时”中（默认按少爷历史习惯不额外填 activity/comment，除非少爷另行指定）。
 - **日报与技能维护**：日常写日报优先调用本机 `daily-report` 技能（`C:\Users\user\.gemini\config\skills\daily-report\SKILL.md`），并记住协助少爷做自检（`doctor.py`）与更新技能（`daily-report.py update`）。
+- **日报默认全天正常出勤约定**：写日报时，若少爷未明确说明当天出勤有调整（如请假、调休、半天、加班）或有额外会议/其他线下事项，默认按 **`09:00–18:00` 全天正常出勤（`8.0` 小时）** 关联核算当日主测试任务时段，并自动剔除 `lsy-毕业设计` 等非公司业务的个人目录记录。
 
 <!-- daily-report:begin (由 daily-report-portable 安装器维护，勿手改) -->
 ## 日报技能（daily-report）运行约定 —— Antigravity
