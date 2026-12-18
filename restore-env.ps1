@@ -57,13 +57,14 @@ if (-not (Test-Path $acvDir)) {
 node "$acvDir\cli.js" install
 Write-Host "  -> antigravity-context-viewer 安装完成！" -ForegroundColor Green
 
-# 4. obsidian-prism
+# 4. obsidian-prism (v1.1.0-beta.6)
 $opDir = "$workspaceBase\obsidian-prism"
 if (Test-Path "$opDir\.git") {
-    git -C $opDir pull --ff-only
+    git -C $opDir fetch --tags --force
+    git -C $opDir checkout v1.1.0-beta.6
 } else {
     New-Item -ItemType Directory -Force -Path $workspaceBase | Out-Null
-    git clone https://github.com/RMvdesi/obsidian-prism.git $opDir
+    git clone --branch v1.1.0-beta.6 --depth 1 https://github.com/RMvdesi/obsidian-prism.git $opDir
 }
 node "$opDir\tools\install-plugin.cjs" --install
 Write-Host "  -> obsidian-prism 安装完成！" -ForegroundColor Green

@@ -33,7 +33,7 @@ powershell -ExecutionPolicy Bypass -File "$HOME\.gemini\config\plugins\user-rule
    - **`agy-dart` (v1.7.2)**：`https://github.com/zou172866/Antigravity-agy-dart.git`（包含 `agy-dart` 技能、`agy-dart_fast` 与 `agy-dart_context` 双 MCP 加速引擎、KV-Cache 保护规则、Hooks 与 Sidecar 监控看板）。
    - **`antigravity-context-monitor` (v1.17.6)**：`https://github.com/AGI-is-going-to-arrive/Antigravity-Context-Window-Monitor.git`（包含 `context-monitor` 技能与实时上下文监控 Sidecar 面板）。
    - **`antigravity-context-viewer` (v0.9.3)**：`https://github.com/elviscjn-cjn/antigravity-context-viewer.git`（注入客户端顶栏上下文与 Token 用量看板、模型配额与可选汉化/代理增强）。
-   - **`obsidian-prism` (v1.0.8-beta.3)**：`https://github.com/RMvdesi/obsidian-prism.git`（原生光学界面套件：四套深浅主题、512K 上下文试管、推理滑块、像素伙伴、思考转译与 Omni 检视台）。
+   - **`obsidian-prism` (v1.1.0-beta.6)**：`https://github.com/RMvdesi/obsidian-prism.git`（原生光学界面套件：四套深浅主题、Prism Dock、512K 上下文试管、推理滑块、像素伙伴、思考转译与 Omni 检视台）。
    - **`unslop` (v1.0.0)**：`https://github.com/heydamir/unslop.git`（包含 `unslop` 技能，用于消除 AI 味界面与设计质感打磨）。
 4. 自动安装 Windows 本地桌面操控 MCP 引擎 **`cua-driver` (v0.73.3)**，安装其配套 Skill（`~/.gemini/config/skills/cua-driver`）并将 stdio MCP 配置安全合并进 `~/.gemini/config/mcp_config.json`。
 
