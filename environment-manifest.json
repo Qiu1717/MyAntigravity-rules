@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "owner": "少爷 (Qiu1717)",
-  "updatedAt": "2026-12-18T17:55:00+08:00",
+  "updatedAt": "2026-12-18T18:05:00+08:00",
   "defaultWorkspace": "E:\\Antigravtiy-workspace",
   "rulesRepository": "https://github.com/Qiu1717/MyAntigravity-rules.git",
   "globalRules": [
@@ -141,6 +141,18 @@
       "mcpArgs": ["mcp"],
       "skills": ["cua-driver"],
       "skillDir": "~/.gemini/config/skills/cua-driver"
+    }
+  ],
+  "localWorkspacePlugins": [
+    {
+      "name": "antigravity-neko-pet",
+      "displayName": "Gemini 猫娘反重力桌宠",
+      "version": "1.0.0",
+      "installDir": "~/.gemini/config/plugins/antigravity-neko-pet",
+      "sourceDir": "<workspace>/antigravity-neko-pet",
+      "sidecars": ["antigravity-neko-pet/pet_launcher"],
+      "hasHooks": true,
+      "type": "local-native-plugin"
     }
   ],
   "recommendedUserSettings": {

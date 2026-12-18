@@ -76,6 +76,7 @@ powershell -ExecutionPolicy Bypass -File "$HOME\.gemini\config\plugins\user-rule
 | **社区插件** | `obsidian-prism` | `https://github.com/RMvdesi/obsidian-prism.git` | Sidecar: `daemon`<br>原生光学界面套件：四套深浅主题、512K 上下文试管、推理滑块、思考转译、Omni 检视台与壁纸通道 |
 | **社区技能** | `unslop` | `https://github.com/heydamir/unslop.git` | Skill: `unslop`（UI 去 AI 味与设计打磨） |
 | **本地 MCP** | `cua-driver` | `https://github.com/trycua/cua/tree/main/libs/cua-driver` | MCP: `cua-driver`（Windows 后台无障碍树桌面操控）<br>Skill: `cua-driver`（`~/.gemini/config/skills/cua-driver`） |
+| **本地自研插件** | `antigravity-neko-pet` | `<workspace>/antigravity-neko-pet` | Sidecar: `pet_launcher` + Hook: `SessionStart`<br>随 Antigravity 自动启停的 Q 版 Gemini 猫娘实时额度桌宠 |
 | **官方市场** | `android-cli-plugin` | `antigravity-plugins-official/plugin/android-cli-plugin` | Skills: `android-cli`, `android-device-hub`, `compose-preview` |
 | **官方市场** | `firebase` | `antigravity-plugins-official/plugin/firebase` | Skills (13个): `firebase-basics`, `firebase-auth-basics`, `firebase-firestore`, `firestore-rules-creation`, `firebase-security-rules-auditor`, `firebase-hosting-basics`, `firebase-app-hosting-basics`, `firebase-data-connect`, `firebase-ai-logic-basics`, `firebase-crashlytics`, `firebase-remote-config-basics`, `extension-to-functions-codebase`, `xcode-project-setup`<br>Subagent: `firestore-rules-author` |
 | **官方市场** | `gdocs` | `antigravity-plugins-official/plugin/gdocs` | Skill: `gdocs` |
